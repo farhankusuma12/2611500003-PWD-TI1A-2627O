@@ -21,8 +21,7 @@ $dataKontak[] = $baris;
 // P12: Mengambil dan memvalidasi data formulir.
 $errors = [];
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-// Pemrosesan data formulir dilakukan di dalam blok ini.
-}
+
 
 // Mengambil data teks dari formulir.
 $nama = is_string($_POST["nama"] ?? null)
@@ -58,12 +57,6 @@ $minatValid[] = $pilihan;
 }
 }
 }
-// Validasi topik yang diminati.
-if (count($minatValid) === 0) {
-$errors[] = "Pilih minimal satu topik yang diminati.";
-}
-// Menggabungkan pilihan minat menjadi satu teks.
-$minat = implode(", ", $minatValid);
 
 
 // Validasi nama.
@@ -78,12 +71,14 @@ $errors[] = "Alamat email tidak valid.";
 
 // Validasi semester.
 $semesterValid = filter_var($semesterForm, FILTER_VALIDATE_INT);
+
 if ($semesterValid === false || $semesterValid < 1 || $semesterValid > 14) {
 $errors[] = "Semester harus berupa angka 1 sampai 14.";
 }
 
 // Validasi tanggal.
 $tanggalValid = false;
+
 if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $tanggal)) {
 	$bagianTanggal = explode("-", $tanggal);
 $tanggalValid = checkdate(
@@ -92,6 +87,7 @@ $tanggalValid = checkdate(
 (int) $bagianTanggal[0]
 );
 }
+
 if (!$tanggalValid) {
 $errors[] = "Tanggal kunjungan tidak valid.";
 }
@@ -116,6 +112,27 @@ if ($pesan === "" || strlen($pesan) > 300) {
 $errors[] = "Pesan harus diisi dan maksimal 300 karakter.";
 }
 
+// Menyimpan input untuk ditampilkan kembali jika validasi gagal.
+$oldInput = [
+"nama" => $nama,
+"email" => $email,
+"semester" => $semesterForm,
+"tanggal" => $tanggal,
+"jenis_pesan" => $jenisPesan,
+"minat" => $minatValid,
+"prodi" => $prodi,
+"pesan" => $pesan
+];
+
+if (count($errors) > 0) {
+// Menyimpan pesan kesalahan dan input lama ke session.
+$_SESSION["form_errors"] = $errors;
+$_SESSION["old_input"] = $oldInput;
+unset($_SESSION["status_validasi"]);
+} else {
+// Menggabungkan pilihan minat menjadi satu teks.
+$minat = implode(", ", $minatValid);
+
 // Menyiapkan kueri INSERT.
 $sqlInsert = "INSERT INTO tbl_kontak_2611500003
 (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
@@ -123,6 +140,7 @@ VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
 $stmt = mysqli_prepare($koneksi, $sqlInsert);
 
+if ($stmt) {
 // Mengikat nilai ke parameter kueri.
 mysqli_stmt_bind_param(
 $stmt,
@@ -150,9 +168,9 @@ $_SESSION["form_errors"] = [
 $_SESSION["old_input"] = $oldInput;
 unset($_SESSION["status_validasi"]);
 }
+
 mysqli_stmt_close($stmt);
 
-if ($stmt) {
 // Pengikatan parameter dan eksekusi statement.
 } else {
 $_SESSION["form_errors"] = [
@@ -161,6 +179,12 @@ $_SESSION["form_errors"] = [
 $_SESSION["old_input"] = $oldInput;
 unset($_SESSION["status_validasi"]);
 }
+}
+
+// Mengarahkan kembali browser ke halaman GET.
+header("Location: index.php#contact");
+exit;
+}
 
 
 // P11: Pengujian sementara hasil pengambilan data.
@@ -168,48 +192,7 @@ unset($_SESSION["status_validasi"]);
 var_dump($dataKontak);
 echo "</pre>";*/
 
-// P9: Memproses data formulir dan menyimpannya ke dalam session.
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
-	$nama = trim((string) ($_POST["nama"] ?? ""));
-	$email = trim((string) ($_POST["email"] ?? ""));
-	$semesterForm = trim((string) ($_POST["semester"] ?? ""));
-	$tanggal = trim((string) ($_POST["tanggal"] ?? ""));
-	$jenisPesan = trim((string) ($_POST["jenis_pesan"] ?? ""));
-	$minat = $_POST["minat"] ?? [];
-	$prodi = trim((string) ($_POST["prodi"] ?? ""));
-	$pesan = trim((string) ($_POST["pesan"] ?? ""));
 
-	// Checkbox dapat mengirimkan lebih dari satu nilai.
-	if (!is_array($minat)) {
-		$minat = [];
-	}
-
-	// sebelum pertemuan 9: setiap nilai formulir disimpan ke session secara terpisah.
-	// $_SESSION["nama"] = $nama;
-	// $_SESSION["email"] = $email;
-	// $_SESSION["semester"] = $semesterForm;
-	// $_SESSION["tanggal"] = $tanggal;
-	// $_SESSION["jenis_pesan"] = $jenisPesan;
-	// $_SESSION["minat"] = $minat;
-	// $_SESSION["prodi"] = $prodi;
-	// $_SESSION["pesan"] = $pesan;
-
-	// pertemuan 9: satu session berisi array asosiatif untuk menampung data dari form.
-	$_SESSION["form_data"] = [
-		"nama" => $nama,
-		"email" => $email,
-		"semester" => $semesterForm,
-		"tanggal" => $tanggal,
-		"jenis_pesan" => $jenisPesan,
-		"minat" => $minat,
-		"prodi" => $prodi,
-		"pesan" => $pesan,
-	];
-
-	// PRG: mencegah pengiriman POST berulang ketika halaman dimuat ulang.
-	header("Location: index.php#contact");
-	exit;
-}
 
 // Mengamankan data sebelum ditampilkan kembali ke halaman HTML.
 // P6: PHP dasar dan pemrograman sisi peladen
