@@ -5,3 +5,4 @@ PADA PERTEMUAN 12 SAYA MELAKUKAN
 3. memeriksa kesiapan basis data dan tabel kontak P12 melalui alamat : http://localhost/phpmyadmin/
 4. mengaktifkan session pada halaman utama P12
 5. menambahkan pemeriksaan metode POST pada P12
+6. mengambil dan menormalisasi data formulir P12
