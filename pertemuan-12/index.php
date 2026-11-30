@@ -116,6 +116,11 @@ if ($pesan === "" || strlen($pesan) > 300) {
 $errors[] = "Pesan harus diisi dan maksimal 300 karakter.";
 }
 
+// Menyiapkan kueri INSERT.
+$sqlInsert = "INSERT INTO tbl_kontak_2611500003
+(nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+
 
 // P11: Pengujian sementara hasil pengambilan data.
 /*echo "<pre>";
