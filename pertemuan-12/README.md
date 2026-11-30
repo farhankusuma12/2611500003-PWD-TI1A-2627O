@@ -13,3 +13,4 @@ PADA PERTEMUAN 12 SAYA MELAKUKAN
 11. menyiapkan statement INSERT menggunakan mysqli_prepare
 12. mengikat parameter kueri INSERT menggunakan MySQLi
 13. menjalankan kueri INSERT menggunakan MySQLi
+14. menutup statement setelah proses INSERT P12

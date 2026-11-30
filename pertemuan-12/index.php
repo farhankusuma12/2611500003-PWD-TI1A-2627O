@@ -150,6 +150,7 @@ $_SESSION["form_errors"] = [
 $_SESSION["old_input"] = $oldInput;
 unset($_SESSION["status_validasi"]);
 }
+mysqli_stmt_close($stmt);
 
 if ($stmt) {
 // Pengikatan parameter dan eksekusi statement.
