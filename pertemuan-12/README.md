@@ -1,0 +1,4 @@
+PADA PERTEMUAN 12 SAYA MELAKUKAN
+
+1. menyalin artefak perrtemuan 11 untuk baselne pertemuan 12
+2. menyiapkan direktori dan lingkungan pengembangan P12 melalui alamat : http://localhost/pwd/2611500003- PWD- TI1A - 2627O/pertemuan - 12/
