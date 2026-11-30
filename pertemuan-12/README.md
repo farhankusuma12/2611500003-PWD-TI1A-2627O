@@ -7,3 +7,4 @@ PADA PERTEMUAN 12 SAYA MELAKUKAN
 5. menambahkan pemeriksaan metode POST pada P12
 6. mengambil dan menormalisasi data formulir P12
 7. menerapkan validasi sisi peladen pada formulir P12
+8. mengolah dan memvalidasi pilihan checkbox P12
