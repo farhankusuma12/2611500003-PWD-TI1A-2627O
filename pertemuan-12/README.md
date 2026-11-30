@@ -11,3 +11,4 @@ PADA PERTEMUAN 12 SAYA MELAKUKAN
 9. menguji validasi dan normalisasi data formulir P12
 10. menentukan kueri INSERT data kontak P12
 11. menyiapkan statement INSERT menggunakan mysqli_prepare
+12. mengikat parameter kueri INSERT menggunakan MySQLi

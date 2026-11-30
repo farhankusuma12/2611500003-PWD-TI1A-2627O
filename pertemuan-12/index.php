@@ -123,6 +123,20 @@ VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
 $stmt = mysqli_prepare($koneksi, $sqlInsert);
 
+// Mengikat nilai ke parameter kueri.
+mysqli_stmt_bind_param(
+$stmt,
+"ssisssss",
+$nama,
+$email,
+$semesterValid,
+$tanggal,
+$jenisPesan,
+$minat,
+$prodi,
+$pesan
+);
+
 if ($stmt) {
 // Pengikatan parameter dan eksekusi statement.
 } else {
