@@ -6,3 +6,4 @@ PADA PERTEMUAN 12 SAYA MELAKUKAN
 4. mengaktifkan session pada halaman utama P12
 5. menambahkan pemeriksaan metode POST pada P12
 6. mengambil dan menormalisasi data formulir P12
+7. menerapkan validasi sisi peladen pada formulir P12
