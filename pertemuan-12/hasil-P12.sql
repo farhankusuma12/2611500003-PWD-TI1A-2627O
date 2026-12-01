@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Nov 19, 2026 at 07:40 AM
+-- Generation Time: Nov 30, 2026 at 06:12 AM
 -- Server version: 8.4.3
 -- PHP Version: 8.3.33
 
@@ -20,6 +20,8 @@ SET time_zone = "+00:00";
 --
 -- Database: `db_pwd_2611500003`
 --
+CREATE DATABASE IF NOT EXISTS `db_pwd_2611500003` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+USE `db_pwd_2611500003`;
 
 -- --------------------------------------------------------
 
@@ -44,8 +46,10 @@ CREATE TABLE `tbl_kontak_2611500003` (
 --
 
 INSERT INTO `tbl_kontak_2611500003` (`id`, `nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, `pesan`) VALUES
-(1, 'farhan', 'farhan@gmail.com', 1, '2026-11-19', 'pertanyaan', 'HTML,CSS', 'TI', 'halooo, ini perrcobaan'),
-(2, 'Andi', 'andi@example.com', 2, '2026-11-15', 'pertanyaan', 'HTML, CSS', 'TI', 'Saya ingin belajar pemrograman web.');
+(1, 'Farhan Kusuma', 'farhan@atmaluhur.ac.id', 2, '2026-11-23', 'saran', 'HTML, CSS', 'TI', 'ini percobaan'),
+(2, 'Andi', 'andi@example.com', 2, '2026-11-23', 'pertanyaan', 'HTML, CSS', 'TI', 'Saya ingin belajar pemrograman web.'),
+(3, 'farhankusuma', 'kusuma@gmail.com', 2, '2026-11-30', 'pertanyaan', 'HTML, CSS', 'TI', 'saya sedang menjalankan percobaan'),
+(4, 'frann', 'dinata@gmail.com', 2, '2026-11-30', 'pertanyaan', 'HTML, CSS', 'TI', 'hai, ini percobaan.');
 
 --
 -- Indexes for dumped tables
@@ -65,7 +69,7 @@ ALTER TABLE `tbl_kontak_2611500003`
 -- AUTO_INCREMENT for table `tbl_kontak_2611500003`
 --
 ALTER TABLE `tbl_kontak_2611500003`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
