@@ -220,3 +220,30 @@ $minatForm = $recordDitemukan
   Sesuai
   **Catatan kendala:**
   Tidak ada
+
+## G.4 Pengujian Prefill Radio, Checkbox, dan Select
+
+**Data pilihan pada record yang diuji:**
+
+- ID record: 7
+- Jenis pesan: Saran
+- Minat: CSS
+- Program studi: Teknik Informatika
+  **Hasil pemeriksaan formulir edit:**
+  | Elemen | Data pada record | Hasil tampilan |
+  | -------------------- | ----------------------- | --------------------- |
+  | Radio jenis pesan | 7 | Sesuai |
+  | Checkbox HTML | Tidak dipilih | Sesuai |
+  | Checkbox CSS | Dipilih | Sesuai |
+  | Select program studi | Teknik Informatika | Sesuai |
+  **Pemeriksaan formulir tambah:**
+- Radio jenis pesan: esuai
+- Checkbox minat: Sesuai
+- Select program studi: Sesuai
+  **Catatan hasil pengujian:**
+  pada formulir edit sesuai dengan
+  data record dan mekanisme old input pada formulir tambah tetap berfungsi.
+  **Status pengujian:**
+  Berhasil
+  **Catatan kendala:**
+  Tidak ada
