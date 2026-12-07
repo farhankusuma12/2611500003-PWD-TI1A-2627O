@@ -243,6 +243,12 @@ unset($_SESSION["form_errors"]);
 unset($_SESSION["status_validasi"]);
 unset($_SESSION["old_input"]);
 
+// P13: Menentukan mode formulir dan status record.
+$modeEdit = isset($_GET["id"]);
+$recordDitemukan = ($dataEdit !== null);
+// Menentukan sumber nilai awal formulir.
+$nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
+
 // P11: Pengujian sementara hasil pengambilan data.
 /*echo "<pre>";
 var_dump($dataKontak);
