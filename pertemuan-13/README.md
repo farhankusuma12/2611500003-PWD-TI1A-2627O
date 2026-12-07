@@ -62,3 +62,21 @@ PADA PERTEMUAN 13 SAYA MELAKUKAN:
 - Primary key dan AUTO_INCREMENT sesuai: Ya
 - Record kontak tersedia: Ya
   Catatan: Tidak ada
+
+## D.3 Pengujian Tautan Edit dan Pengiriman Primary Key
+
+**Hasil pemeriksaan tautan Edit:**
+| ID Record | Tautan Edit | Parameter ID pada URL | Hasil |
+| --- | --- | --- | --- |
+| 2 | Dipilih | `id=2` | Sesuai |
+| 3 | Dipilih | `id=3` | Sesuai |
+**Contoh URL yang dihasilkan:**
+
+- Record ID 2: `index.php?id=2#contact`
+- Record ID 3: `index.php?id=3#contact`
+  **Catatan hasil pengujian:**
+  parameter ID pada URL sesuai dengan ID record yang dipilih dan tampilan diarahkan ke bagian formulir Kontak.
+  **Status pengujian:**
+  Berhasil
+  **Catatan kendala:**
+  Tidak ada
