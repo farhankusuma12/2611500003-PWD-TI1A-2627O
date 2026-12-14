@@ -144,13 +144,16 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 		"pesan" => $pesan
 	];
 
-if (count($errors) > 0) {
-// Menyimpan pesan kesalahan dan input lama ke session.
-$_SESSION["form_errors"] = $errors;
-$_SESSION["old_input"] = $oldInput;
-unset($_SESSION["status_validasi"]);
-} else {
-// Menggabungkan pilihan minat menjadi satu teks.
+	if (count($errors) > 0) {
+		// Menyimpan pesan kesalahan dan input lama ke session.
+		$_SESSION["form_errors"] = $errors;
+		$_SESSION["old_input"] = $oldInput;
+		unset($_SESSION["status_validasi"]);
+	} elseif ($aksiForm === "update") {
+		// Proses UPDATE dikembangkan pada bagian G.
+	} else {
+		// Proses CREATE tetap dipertahankan.
+		// Menggabungkan pilihan minat menjadi satu teks.
 $minat = implode(", ", $minatValid);
 
 // Menyiapkan kueri INSERT.

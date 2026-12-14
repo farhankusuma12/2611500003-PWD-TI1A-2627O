@@ -301,3 +301,21 @@ Seluruh delapan elemen formulir telah disusun pada larik `$oldInput` dengan kunc
 **Catatan kendala:**
 
 Tidak ada.
+
+## F.5 Penanganan Kesalahan Validasi
+
+- Pemeriksaan kesalahan: `count($errors) > 0`
+- Session pesan kesalahan: `$_SESSION["form_errors"]`
+- Session nilai masukan: `$_SESSION["old_input"]`
+- Penghapusan pesan keberhasilan sebelumnya: `unset($_SESSION["status_validasi"])`
+- Proses penyimpanan hanya dilanjutkan jika tidak terdapat kesalahan.
+
+**Hasil pemeriksaan aktual:**
+
+Struktur percabangan `if (count($errors) > 0) ... elseif ($aksiForm === "update") ... else ...` sudah diterapkan sehingga kesalahan validasi menyimpan `$_SESSION["form_errors"]`, `$_SESSION["old_input"]`, dan menghapus `$_SESSION["status_validasi"]`, sementara proses CREATE pada cabang `else` tetap dipertahankan.
+
+**Status:** Selesai
+
+**Catatan kendala:**
+
+Tidak ada.
