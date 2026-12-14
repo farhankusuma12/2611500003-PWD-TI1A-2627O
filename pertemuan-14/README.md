@@ -285,3 +285,19 @@ Validasi sisi peladen telah disesuaikan untuk memeriksa nama, email, semester, t
 **Catatan kendala:**
 
 Tidak ada.
+
+## F.4 Penyusunan Nilai Masukan
+
+- Nama larik: `$oldInput`
+- Jumlah elemen: 8
+- Data yang disimpan: nama, email, semester, tanggal, jenis pesan, minat, program studi, dan pesan.
+
+**Hasil pemeriksaan aktual:**
+
+Seluruh delapan elemen formulir telah disusun pada larik `$oldInput` dengan kunci sesuai nama kolom dan elemen formulir (`nama`, `email`, `semester` memakai `$semesterForm`, `tanggal`, `jenis_pesan`, `minat` memakai `$minatValid`, `prodi`, dan `pesan`).
+
+**Status:** Selesai
+
+**Catatan kendala:**
+
+Tidak ada.
