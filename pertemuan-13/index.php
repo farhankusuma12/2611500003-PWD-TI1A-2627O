@@ -39,7 +39,7 @@ $pesanEdit = "ID data tidak valid.";
 // P13: Mengambil satu record berdasarkan ID.
 $sqlEdit = "SELECT * FROM tbl_kontak_2611500003 WHERE id = ?";
 $stmtEdit = mysqli_prepare($koneksi, $sqlEdit);
-}
+
 if (!$stmtEdit) {
 $pesanEdit = "Kueri pengambilan data gagal disiapkan.";
 } else {
@@ -64,7 +64,7 @@ $pesanEdit = "Data berhasil ditemukan.";
 mysqli_free_result($hasilEdit);
 }
 mysqli_stmt_close($stmtEdit);
-}
+} }
 
 // P12: Mengambil dan memvalidasi data formulir.
 $errors = [];

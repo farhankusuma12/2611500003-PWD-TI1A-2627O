@@ -33,3 +33,18 @@ Ruang lingkup pengembangan meliputi:
 - Fokus pengembangan: Validasi dan penyimpanan perubahan data.
 - Status: Ruang lingkup pengembangan telah dipahami.
 - Perubahan kode: Belum dilakukan pada tahap ini.
+
+## B.1 Pemeriksaan Artefak P13
+
+- Direktori sumber: `pertemuan - 13/`
+- Status aplikasi: Dapat dijalankan
+- Tampilan profil dan navigasi: Berfungsi
+- Fitur READ: Data berhasil ditampilkan
+- Formulir edit: Data record berhasil ditampilkan
+- Fitur CREATE: Berhasil
+  **Catatan hasil pemeriksaan:**
+  pemeriksaan aktual aplikasi P13, termasuk kondisi daftar data, formulir edit, dan
+  formulir tambah..semuanya berhasil.
+  **Status pemeriksaan:** Berhasil
+  **Catatan kendala:**
+  terjadi kendala saat mengecek parameter id yang tidak valid, tetapi sudah diperbaiki.
