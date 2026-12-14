@@ -367,3 +367,17 @@ Kueri `$sqlUpdate` menyasar satu tabel (`tbl_kontak_2611500003`), memperbarui de
 Statement `$stmtUpdate` disiapkan menggunakan `mysqli_prepare($koneksi, $sqlUpdate)` tepat setelah penyusunan `$sqlUpdate`.
 
 **Status:** Selesai
+
+## G.4 Pengikatan Parameter UPDATE
+
+- Fungsi: `mysqli_stmt_bind_param()`
+- Statement: `$stmtUpdate`
+- String tipe: `ssisssssi`
+- Jumlah parameter: 9
+- Primary key: `$idUpdate`
+
+**Hasil pemeriksaan aktual:**
+
+Jumlah placeholder pada `$sqlUpdate` adalah 9, urutan variabel sesuai placeholder (`$nama`, `$email`, `$semesterValid`, `$tanggal`, `$jenisPesan`, `$minat`, `$prodi`, `$pesan`, `$idUpdate`), dan string tipe `ssisssssi` berjumlah 9 karakter.
+
+**Status:** Selesai
