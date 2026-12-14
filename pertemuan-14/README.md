@@ -396,3 +396,25 @@ Jumlah placeholder pada `$sqlUpdate` adalah 9, urutan variabel sesuai placeholde
 Pemanggilan `mysqli_stmt_execute($stmtUpdate)` ditempatkan setelah `mysqli_stmt_bind_param()` di dalam `if ($stmtUpdate)`, menangani hasil berhasil dan gagal ke session, serta menutup statement melalui `mysqli_stmt_close($stmtUpdate)`.
 
 **Status:** Selesai
+
+## G.6 Penanganan Hasil dan Kegagalan UPDATE
+
+**Hasil pemeriksaan kode:**
+
+- Record tidak ditemukan atau tidak dapat diperiksa: Ditangani
+- Kueri UPDATE gagal disiapkan: Ditangani
+- Eksekusi UPDATE gagal: Ditangani
+- Eksekusi UPDATE berhasil: Ditangani
+- Nilai masukan dipertahankan ketika gagal: Ya
+- Statement ditutup: Ya
+- Kode CREATE P13 tetap dipertahankan: Ya
+
+**Catatan hasil pemeriksaan:**
+
+Struktur cabang `elseif ($aksiForm === "update")` menangani pemeriksaan keberadaan record, kegagalan persiapan statement, kegagalan eksekusi, dan keberhasilan UPDATE, sedangkan cabang `else` mempertahankan seluruh kode `INSERT` CREATE dari baseline.
+
+**Status:** Selesai
+
+**Catatan kendala:**
+
+Tidak ada.
