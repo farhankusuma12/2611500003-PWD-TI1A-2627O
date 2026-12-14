@@ -157,3 +157,20 @@ Materi yang telah dipelajari:
   **Status:** Selesai
   **Catatan kendala:**
   tidak ada
+
+## D.4 Pemisahan Tombol Formulir Tambah dan Edit
+
+**Hasil pemeriksaan formulir tambah:**
+
+- Tombol Kirim: Ditampilkan
+- Tombol Batal: Ditampilkan
+- Tombol Simpan Perubahan: Ditampilkan
+- Tautan Batal: Ditampilkan
+- Tujuan tautan Batal: Sesuai
+  **Hasil pemeriksaan record tidak ditemukan:**
+- Tombol pengiriman formulir: Tidak ditampilkan
+  **Catatan hasil pengujian:**
+  hasil pengujian berjalan dengan lancar
+  **Status:** Selesai
+  **Catatan kendala:**
+  tidak ada
