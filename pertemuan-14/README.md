@@ -418,3 +418,17 @@ Struktur cabang `elseif ($aksiForm === "update")` menangani pemeriksaan keberada
 **Catatan kendala:**
 
 Tidak ada.
+
+## H.1 Memahami Pola PRG
+
+- Metode pengiriman formulir: POST
+- Metode setelah redirect: GET
+- Fungsi redirect: `header()`
+- Penghentian pemrosesan: `exit`
+- Penyimpanan pesan sementara: Session
+
+**Hasil pemeriksaan aktual:**
+
+Formulir tambah dan edit mengirimkan permintaan menggunakan `method="post"`, pemrosesan `POST` dijalankan sebelum keluaran HTML dengan `header("Location: ...")` dan `exit`, dan halaman hasil dimuat ulang dengan metode `GET`.
+
+**Status:** Selesai
