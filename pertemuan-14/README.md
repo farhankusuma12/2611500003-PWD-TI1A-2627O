@@ -499,3 +499,22 @@ Seluruh kondisi gagal UPDATE setelah validasi primary key (validasi input gagal,
 **Catatan kendala:**
 
 Tidak ada.
+
+## I.1 Penyimpanan Nilai Masukan ke Session
+
+**Hasil pemeriksaan kode:**
+
+- Validasi gagal: Tersedia
+- Record tidak ditemukan: Tersedia
+- Kueri UPDATE gagal disiapkan: Tersedia
+- Eksekusi UPDATE gagal: Tersedia
+
+**Catatan hasil pemeriksaan:**
+
+Seluruh keempat kondisi kegagalan di dalam blok `POST` telah menyimpan `$oldInput` ke `$_SESSION["old_input"]`.
+
+**Status pemeriksaan:** Sesuai
+
+**Catatan kendala:**
+
+Tidak ada.
