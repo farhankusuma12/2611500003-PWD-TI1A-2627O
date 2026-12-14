@@ -48,3 +48,32 @@ Ruang lingkup pengembangan meliputi:
   **Status pemeriksaan:** Berhasil
   **Catatan kendala:**
   terjadi kendala saat mengecek parameter id yang tidak valid, tetapi sudah diperbaiki.
+
+  ## B.2 Pemeriksaan Struktur Direktori dan Lingkungan Pengembangan
+
+  **Lokasi direktori proyek:**
+  `C: \ laragon \ www\PWD\2627o\ti1a\2611500003 - PWD- TI1A - 2627O\pertemuan-14 \ `
+  **Hasil pemeriksaan struktur direktori:**
+
+- `index.php`: Tersedia
+- `fungsi.php`: Tersedia
+- `koneksi.php`: Tersedia
+- `script.js`: Tersedia
+- `style.css`: Tersedia
+- `README.md`: Tersedia
+- `database p13.sql`: Tersedia
+- Direktori `img/` dan berkas `foto - profil.jpg`:Tersedia
+  **Hasil pemeriksaan layanan:**
+- Apache: Berjalan
+- MySQL: Berjalan
+  **Alamat aplikasi P14:**
+  `http://localhost/PWD\2627o\ti1a\2611500003 - PWD- TI1A - 2627O\pertemuan-14/`
+  **Hasil pengujian aplikasi:**
+- Halaman utama: Dapat diakses
+- Tampilan profil dan navigasi: Sesuai
+- Penyajian data kontak: Data berhasil ditampilkan
+  **Catatan hasil pemeriksaan:**
+  hasil pemeriksaan aktual struktur direktori, layanan, dan akses aplikasi. berjalan lancar.
+  **Status pemeriksaan:** Berhasil
+  **Catatan kendala:**
+  Tidak ada
