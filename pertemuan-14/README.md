@@ -340,3 +340,17 @@ Kueri `SELECT id FROM tbl_kontak_2611500003 WHERE id = ?` disiapkan menggunakan 
 **Catatan kendala:**
 
 Tidak ada.
+
+## G.2 Penyusunan Kueri UPDATE
+
+- Nama tabel: `tbl_kontak_2611500003`
+- Variabel kueri: `$sqlUpdate`
+- Jumlah atribut yang diperbarui: 8
+- Kondisi record: `WHERE id = ?`
+- Penggabungan pilihan minat: `implode(", ", $minatValid)`
+
+**Hasil pemeriksaan aktual:**
+
+Kueri `$sqlUpdate` menyasar satu tabel (`tbl_kontak_2611500003`), memperbarui delapan atribut (`nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, `pesan`) dengan `WHERE id = ?`, setelah `$minat` dibentuk menggunakan `implode(", ", $minatValid)`.
+
+**Status:** Selesai
