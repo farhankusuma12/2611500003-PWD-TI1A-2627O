@@ -432,3 +432,22 @@ Tidak ada.
 Formulir tambah dan edit mengirimkan permintaan menggunakan `method="post"`, pemrosesan `POST` dijalankan sebelum keluaran HTML dengan `header("Location: ...")` dan `exit`, dan halaman hasil dimuat ulang dengan metode `GET`.
 
 **Status:** Selesai
+
+## H.2 Penentuan Tujuan Redirect
+
+- Variabel pemeriksaan: `$updateGagal`
+- Kondisi: Aksi `update` dan terdapat pesan kesalahan.
+- Tujuan ketika UPDATE gagal: `index.php?id={id}#contact`
+- Tujuan ketika UPDATE berhasil: `index.php#contact`
+- Fungsi redirect: `header()`
+- Penghentian pemrosesan: `exit`
+
+**Hasil pemeriksaan aktual:**
+
+Variabel `$updateGagal` mengecek `($aksiForm === "update" && count($_SESSION["form_errors"] ?? []) > 0)` dan menentukan `$tujuan` menuju `index.php?id=" . $idUpdate . "#contact"` saat UPDATE gagal atau `index.php#contact` saat berhasil maupun CREATE, diakhiri satu kali `header()` dan `exit`.
+
+**Status:** Selesai
+
+**Catatan kendala:**
+
+Tidak ada.
