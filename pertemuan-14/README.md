@@ -210,3 +210,19 @@ Materi yang telah dipelajari:
   **Hasil pemeriksaan aktual:**
   berjalan dengan baik
   **Status:** Selesai
+
+  ## E.4 Pemeriksaan Penanganan Permintaan Tidak Valid
+
+  **Hasil pemeriksaan kode:**
+
+- Aksi formulir tidak valid: Ditangani
+- Primary key tidak valid: Ditangani
+- Pesan kesalahan disimpan melalui session: Ya
+- Redirect dilakukan: Ya
+- Pemrosesan dihentikan menggunakan `exit`: Ya
+- Urutan pemeriksaan: Sesuai
+  **Catatan hasil pemeriksaan:**
+  sesuai
+  **Status:** Selesai
+  **Catatan kendala:**
+  tidak ada
