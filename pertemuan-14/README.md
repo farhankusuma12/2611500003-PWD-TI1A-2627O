@@ -555,3 +555,33 @@ Kedua variabel `$nilaiForm` dan `$minatForm` memakai kondisi `($recordDitemukan 
 **Catatan kendala:**
 
 Tidak ada.
+
+## I.4 Pengujian Pemertahanan Nilai Formulir
+
+**Data record yang diuji:**
+
+- ID record: 8
+- Nama: Aril Pratama
+
+**Hasil pengujian:**
+
+| Elemen formulir | Hasil tampilan |
+| -------------------- | --------------------- |
+| Nama | Sesuai |
+| Email | Sesuai |
+| Semester | Sesuai |
+| Tanggal | Sesuai |
+| Radio jenis pesan | Sesuai |
+| Checkbox minat | Sesuai |
+| Select program studi | Sesuai |
+| Pesan | Sesuai |
+
+**Catatan hasil pengujian:**
+
+Pengujian UPDATE pada record ID `8` dengan `semester=0` serta perubahan nilai di seluruh delapan elemen (`nama="Aril Uji I4"`, `email="aril.i4@example.com"`, `tanggal="2026-12-22"`, `jenis_pesan="pertanyaan"`, `minat[]=["HTML"]`, `prodi="SI"`, `pesan="Uji pemertahanan I4 pada folder PWD."`) melakukan redirect kembali ke `index.php?id=8#contact`, menampilkan pesan `"Semester harus berupa angka 1 sampai 14."`, dan mempertahankan seluruh nilai masukan pada semua elemen formulir.
+
+**Status pengujian:** Berhasil
+
+**Catatan kendala:**
+
+Tidak ada.
