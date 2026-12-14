@@ -610,3 +610,26 @@ Pengujian GET `?id=-90` dan `?id=0` menampilkan pesan `"ID data tidak valid."` t
 **Catatan kendala:**
 
 Tidak ada.
+
+## J.1 Memastikan Pemisahan Aksi Formulir
+
+**Hasil pemeriksaan formulir tambah:**
+
+- Nilai `aksi`: tambah
+- Primary key: Tidak dikirimkan
+
+**Hasil pemeriksaan formulir edit:**
+
+- Nilai `aksi`: update
+- Primary key: 8
+
+**Hasil pemeriksaan record tidak ditemukan:**
+
+- Aksi UPDATE: Tidak dikirimkan
+- Primary key UPDATE: Tidak dikirimkan
+
+**Catatan hasil pemeriksaan:**
+
+Pengujian pada `index.php`, `index.php?id=8#contact`, dan `index.php?id=99#contact` memastikan bahwa mode tambah hanya mengirim hidden input `aksi="tambah"`, mode edit dengan record ditemukan mengirim `aksi="update"` dan `id="8"`, dan mode edit dengan record tidak ditemukan tidak merender kedua hidden input tersebut.
+
+**Status:** Selesai
