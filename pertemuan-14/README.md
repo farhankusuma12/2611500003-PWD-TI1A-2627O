@@ -381,3 +381,18 @@ Statement `$stmtUpdate` disiapkan menggunakan `mysqli_prepare($koneksi, $sqlUpda
 Jumlah placeholder pada `$sqlUpdate` adalah 9, urutan variabel sesuai placeholder (`$nama`, `$email`, `$semesterValid`, `$tanggal`, `$jenisPesan`, `$minat`, `$prodi`, `$pesan`, `$idUpdate`), dan string tipe `ssisssssi` berjumlah 9 karakter.
 
 **Status:** Selesai
+
+## G.5 Eksekusi Kueri UPDATE
+
+- Fungsi eksekusi: `mysqli_stmt_execute()`
+- Statement: `$stmtUpdate`
+- Pesan keberhasilan: `$_SESSION["status_validasi"]`
+- Pesan kegagalan: `$_SESSION["form_errors"]`
+- Pemertahanan nilai masukan: `$_SESSION["old_input"]`
+- Penutupan statement: `mysqli_stmt_close()`
+
+**Hasil pemeriksaan aktual:**
+
+Pemanggilan `mysqli_stmt_execute($stmtUpdate)` ditempatkan setelah `mysqli_stmt_bind_param()` di dalam `if ($stmtUpdate)`, menangani hasil berhasil dan gagal ke session, serta menutup statement melalui `mysqli_stmt_close($stmtUpdate)`.
+
+**Status:** Selesai
