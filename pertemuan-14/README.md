@@ -585,3 +585,28 @@ Pengujian UPDATE pada record ID `8` dengan `semester=0` serta perubahan nilai di
 **Catatan kendala:**
 
 Tidak ada.
+
+## I.5 Pengujian Primary Key dan Record Tidak Ditemukan
+
+**Hasil pengujian primary key tidak valid:**
+
+- ID yang diuji: `-90`, `0` (GET dan POST `aksi=update`)
+- Pesan kesalahan: Ditampilkan
+- Formulir: Diblokir melalui session pada POST (`$_SESSION["blokir_form"] = true;`; kondisi penampilan `if (!$blokirForm)` pada HTML diterapkan pada tahap J.3; pada GET `?id=-90` dan `?id=0` pesan `"ID data tidak valid."` tampil tanpa tombol pengiriman)
+
+**Hasil pengujian record tidak ditemukan:**
+
+- ID yang diuji: `99`
+- Pesan kesalahan: Ditampilkan
+- Formulir edit: Ditampilkan
+- Tombol Simpan Perubahan: Tidak ditampilkan
+
+**Catatan hasil pengujian:**
+
+Pengujian GET `?id=-90` dan `?id=0` menampilkan pesan `"ID data tidak valid."` tanpa tombol kirim/simpan, serta POST `aksi=update` dengan `id=-90` melakukan redirect ke `index.php#contact` dan menampilkan `"ID data tidak valid. Perubahan tidak dapat disimpan."`. Pengujian GET dan POST `aksi=update` dengan `id=99` menampilkan `"Data dengan ID tersebut tidak ditemukan."` dan `"Data yang akan diubah tidak ditemukan atau tidak dapat diperiksa."`, formulir edit tetap tampil, dan tombol `Simpan Perubahan` tidak ditampilkan.
+
+**Status pengujian:** Berhasil
+
+**Catatan kendala:**
+
+Tidak ada.
