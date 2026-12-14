@@ -354,3 +354,16 @@ Tidak ada.
 Kueri `$sqlUpdate` menyasar satu tabel (`tbl_kontak_2611500003`), memperbarui delapan atribut (`nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, `pesan`) dengan `WHERE id = ?`, setelah `$minat` dibentuk menggunakan `implode(", ", $minatValid)`.
 
 **Status:** Selesai
+
+## G.3 Persiapan Kueri UPDATE
+
+- Fungsi: `mysqli_prepare()`
+- Koneksi: `$koneksi`
+- Kueri: `$sqlUpdate`
+- Variabel statement: `$stmtUpdate`
+
+**Hasil pemeriksaan aktual:**
+
+Statement `$stmtUpdate` disiapkan menggunakan `mysqli_prepare($koneksi, $sqlUpdate)` tepat setelah penyusunan `$sqlUpdate`.
+
+**Status:** Selesai
