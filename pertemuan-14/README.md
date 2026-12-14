@@ -319,3 +319,24 @@ Struktur percabangan `if (count($errors) > 0) ... elseif ($aksiForm === "update"
 **Catatan kendala:**
 
 Tidak ada.
+
+## G.1 Pemeriksaan Keberadaan Record
+
+- Berkas: `index.php`
+- Variabel kueri: `$sqlCek`
+- Tabel: `tbl_kontak_2611500003`
+- Kondisi pencarian: `WHERE id = ?`
+- Variabel statement: `$stmtCek`
+- Variabel hasil pemeriksaan: `$recordAda`
+- Parameter: `$idUpdate`
+- Tipe parameter: `i`
+
+**Hasil pemeriksaan aktual:**
+
+Kueri `SELECT id FROM tbl_kontak_2611500003 WHERE id = ?` disiapkan menggunakan `mysqli_prepare()` dan mengikat `$idUpdate` bertipe `i` sebelum proses UPDATE dijalankan.
+
+**Status:** Selesai
+
+**Catatan kendala:**
+
+Tidak ada.
