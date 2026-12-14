@@ -246,3 +246,20 @@ Seluruh elemen formulir diambil melalui `$_POST` di dalam blok `POST` menggunaka
 **Catatan kendala:**
 
 Tidak ada.
+
+## F.2 Normalisasi Data Masukan
+
+- Normalisasi teks: `trim()`
+- Pembatasan checkbox: `in_array()` dengan nilai `HTML` dan `CSS`
+- Penghapusan duplikasi: `array_unique()`
+- Penyusunan ulang indeks: `array_values()`
+
+**Hasil pemeriksaan aktual:**
+
+Normalisasi data teks menggunakan `trim()` dan pembatasan serta deduplikasi checkbox `minat` melalui `$minatValid = array_values(array_unique($minatValid));` berada di dalam blok `POST` setelah proses `foreach`.
+
+**Status:** Selesai
+
+**Catatan kendala:**
+
+Tidak ada.
