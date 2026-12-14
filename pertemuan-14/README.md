@@ -451,3 +451,18 @@ Variabel `$updateGagal` mengecek `($aksiForm === "update" && count($_SESSION["fo
 **Catatan kendala:**
 
 Tidak ada.
+
+## H.3 Pemertahanan Konteks Edit
+
+**Hasil pemeriksaan kode:**
+
+- Kondisi kegagalan UPDATE: Sesuai
+- Primary key disertakan pada tujuan redirect ketika gagal: Ya
+- Tujuan redirect ketika gagal: `index.php?id={id}#contact`
+- Tujuan redirect ketika berhasil: `index.php#contact`
+
+**Catatan hasil pemeriksaan:**
+
+Seluruh kondisi gagal UPDATE setelah validasi primary key (validasi input gagal, record tidak ditemukan, prepare gagal, dan eksekusi gagal) mengisi `$_SESSION["form_errors"]`, sehingga `$updateGagal` mengarahkan pengguna kembali ke `index.php?id={id}#contact` sedangkan UPDATE berhasil mengarahkan ke `index.php#contact`.
+
+**Status:** Selesai
