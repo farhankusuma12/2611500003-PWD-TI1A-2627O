@@ -482,3 +482,20 @@ Seluruh kondisi gagal UPDATE setelah validasi primary key (validasi input gagal,
 - Posisi pesan: Sebelum formulir
 
 **Status:** Selesai
+
+## H.5 Pengelolaan Flash Message dan Session
+
+**Hasil pemeriksaan aktual:**
+
+- Pengambilan `form_errors`: Sesuai
+- Pengambilan `status_validasi`: Sesuai
+- Pengambilan `old_input`: Sesuai
+- Pemeriksaan `hasOldInput`: Belum ditambahkan pada tahap H.5 (ditambahkan pada tahap I.2 sesuai urutan modul)
+- Pengambilan `blokir_form`: Sesuai
+- Penghapusan session setelah diambil: Sesuai
+
+**Status:** Selesai
+
+**Catatan kendala:**
+
+Tidak ada.
