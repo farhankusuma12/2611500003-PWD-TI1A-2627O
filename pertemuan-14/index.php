@@ -287,12 +287,12 @@ unset($_SESSION["blokir_form"]);
 // P13: Menentukan mode formulir dan status record.
 $modeEdit = isset($_GET["id"]);
 $recordDitemukan = ($dataEdit !== null);
-// Menentukan sumber nilai awal formulir.
-$nilaiForm = $recordDitemukan ? $dataEdit : $oldInput;
-// Mengubah data minat dari database menjadi larik.
-$minatForm = $recordDitemukan
-? array_map("trim", explode(",", $dataEdit["minat"]))
-: ($oldInput["minat"] ?? []);
+// P14: Modif penentuan sumber nilai awal formulir.
+$nilaiForm = ($recordDitemukan && !$hasOldInput) ? $dataEdit : $oldInput;
+// P14: Modif mengubah data minat dari database menjadi larik.
+$minatForm = ($recordDitemukan && !$hasOldInput)
+	? array_map("trim", explode(",", $dataEdit["minat"]))
+	: ($oldInput["minat"] ?? []);
 
 // P11: Pengujian sementara hasil pengambilan data.
 /*echo "<pre>";

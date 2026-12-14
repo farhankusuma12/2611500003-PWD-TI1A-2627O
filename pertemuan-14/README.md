@@ -537,3 +537,21 @@ Variabel `$oldInput` dan `$hasOldInput = isset($_SESSION["old_input"]);` diambil
 **Catatan kendala:**
 
 Tidak ada.
+
+## I.3 Penentuan Sumber Nilai Formulir
+
+**Hasil pemeriksaan kode:**
+
+- `$nilaiForm` menggunakan `$dataEdit` ketika record ditemukan dan tidak terdapat old input: Sesuai
+- `$nilaiForm` menggunakan `$oldInput` ketika old input tersedia: Sesuai
+- `$minatForm` menggunakan sumber nilai yang sesuai: Sesuai
+
+**Catatan hasil pemeriksaan:**
+
+Kedua variabel `$nilaiForm` dan `$minatForm` memakai kondisi `($recordDitemukan && !$hasOldInput)` dan ditempatkan setelah pengambilan nilai session.
+
+**Status pemeriksaan:** Sesuai
+
+**Catatan kendala:**
+
+Tidak ada.
