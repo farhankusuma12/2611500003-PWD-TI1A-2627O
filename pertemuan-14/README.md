@@ -77,3 +77,24 @@ Ruang lingkup pengembangan meliputi:
   **Status pemeriksaan:** Berhasil
   **Catatan kendala:**
   Tidak ada
+
+## B.3 Pemeriksaan Basis Data dan Tabel Kontak
+
+- Nama basis data: `db_pwd_2611500003`
+- Nama tabel: `tbl_kontak_2611500003`
+- Atribut primary key: `id`
+- Tipe data `id`: `INT`
+- `AUTO_INCREMENT`: Ya
+- Jumlah record saat pemeriksaan: 8
+- Record yang tersedia untuk pengujian: 1,2,3,4,5,6,7,8
+  **Hasil pemeriksaan:**
+- Basis data tersedia: Ya
+- Tabel kontak tersedia: Ya
+- Struktur atribut sesuai: Ya
+- Primary key dan `AUTO_INCREMENT` sesuai: Ya
+- Record kontak tersedia : Ya
+  **Catatan hasil pemeriksaan:**
+  hasil pemeriksaan aktual basis data, struktur tabel, dan record yang tersedia, berjalan lancar
+  **Status pemeriksaan:** Berhasil
+  **Catatan kendala:**
+  tidak ada
