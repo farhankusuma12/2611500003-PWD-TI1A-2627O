@@ -657,3 +657,17 @@ Pengujian pada `index.php`, `index.php?id=8#contact`, dan `index.php?id=99#conta
 Pengujian pada `index.php?id=8#contact` menampilkan data awal record, tombol `Simpan Perubahan`, dan tautan `Batal` ke `index.php#contact`. Pada `index.php?id=99#contact`, pesan `"Data dengan ID tersebut tidak ditemukan."` ditampilkan dan tombol pengiriman tidak tersedia. Pada mode tambah `index.php`, tombol `Kirim` dan `Batal` tetap tampil.
 
 **Status:** Selesai
+
+## J.3 Menerapkan dan Menguji Kondisi Penampilan Formulir
+
+- Kondisi penampilan: `if (!$blokirForm)`
+- Pengujian kondisi normal: Formulir ditampilkan
+- Pengujian sementara `$blokirForm = true`: Formulir disembunyikan
+- Setelah perintah sementara dihapus: Formulir ditampilkan
+- Perintah pengujian sementara: Sudah dihapus
+
+**Catatan hasil pengujian:**
+
+Saat kondisi normal, `#contactForm` ditampilkan. Ketika perintah sementara `$blokirForm = true; #sementara` ditambahkan sebelum `unset($_SESSION["blokir_form"])`, formulir disembunyikan sementara `#contact` dan daftar `#hasilKontak` tetap tampil. Setelah baris sementara dihapus, formulir tampil kembali dan pengiriman POST `aksi=update` dengan `id=0` juga memblokir form lalu memulihkannya pada pemuatan ulang berikutnya.
+
+**Status:** Selesai
