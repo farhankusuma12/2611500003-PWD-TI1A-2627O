@@ -671,3 +671,28 @@ Pengujian pada `index.php?id=8#contact` menampilkan data awal record, tombol `Si
 Saat kondisi normal, `#contactForm` ditampilkan. Ketika perintah sementara `$blokirForm = true; #sementara` ditambahkan sebelum `unset($_SESSION["blokir_form"])`, formulir disembunyikan sementara `#contact` dan daftar `#hasilKontak` tetap tampil. Setelah baris sementara dihapus, formulir tampil kembali dan pengiriman POST `aksi=update` dengan `id=0` juga memblokir form lalu memulihkannya pada pemuatan ulang berikutnya.
 
 **Status:** Selesai
+
+## J.4 Memverifikasi Hasil UPDATE melalui READ
+
+**Data record yang diuji:**
+
+- ID record: 8
+- Nama sebelum UPDATE: Aril Pratama
+- Nama setelah UPDATE: Aril Wijaya
+
+**Hasil pengujian:**
+
+- Proses UPDATE: Berhasil
+- Pesan keberhasilan: Ditampilkan
+- Data terbaru pada READ: Ditampilkan
+- Kesesuaian data hasil READ: Sesuai
+
+**Catatan hasil pengujian:**
+
+Pengiriman perubahan pada record ID `8` (`nama` menjadi `Aril Wijaya`, `email` menjadi `aril.wijaya@gmail.com`, `semester` menjadi `3`, `jenis_pesan` menjadi `pertanyaan`, `minat` menjadi `HTML, CSS`, `prodi` menjadi `TI`, dan `pesan` menjadi `Pengujian UPDATE dan READ P14 berhasil disimpan.`) berhasil redirect ke `index.php#contact`, menampilkan flash message `"Perubahan data berhasil disimpan."`, memperbarui tampilan pada daftar READ `#hasilKontak` secara persisten saat dimuat ulang, tanpa mengubah record ID `1`–`7`, serta jalur validasi `aksi=tambah` tetap berjalan terpisah.
+
+**Status:** Berhasil
+
+**Catatan kendala:**
+
+Tidak ada.
