@@ -466,3 +466,19 @@ Tidak ada.
 Seluruh kondisi gagal UPDATE setelah validasi primary key (validasi input gagal, record tidak ditemukan, prepare gagal, dan eksekusi gagal) mengisi `$_SESSION["form_errors"]`, sehingga `$updateGagal` mengarahkan pengguna kembali ke `index.php?id={id}#contact` sedangkan UPDATE berhasil mengarahkan ke `index.php#contact`.
 
 **Status:** Selesai
+
+## H.4 Penampilan Flash Message
+
+- Variabel pesan kesalahan: `$errors`
+- Variabel pesan keberhasilan: `$statusValidasi`
+- Tampilan pesan kesalahan: `form-feedback-error`
+- Tampilan pesan keberhasilan: `form-feedback-success`
+- Fungsi penanganan keluaran: `bersihkan()`
+
+**Hasil pemeriksaan aktual:**
+
+- Pesan kesalahan: Tersedia
+- Pesan keberhasilan: Tersedia
+- Posisi pesan: Sebelum formulir
+
+**Status:** Selesai
