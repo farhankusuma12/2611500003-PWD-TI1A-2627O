@@ -48,3 +48,43 @@ Ruang lingkup pengembangan meliputi:
   pemeriksaan berjalan dengan lancar sesuai perintah pada modul
   **Status pemeriksaan:** Berhasil
   **Catatan kendala:** Tidak ada
+
+## B.2 Pemeriksaan Struktur Direktori dan Lingkungan Pengembangan
+
+**Lokasi direktori proyek:**
+
+`C:\laragon\www\PWD\2627o\ti1a\2611500003 - PWD- TI1A - 2627O\pertemuan-15\`
+
+**Hasil pemeriksaan struktur direktori:**
+
+- `index.php`: Tersedia
+- `fungsi.php`: Tersedia
+- `koneksi.php`: Tersedia
+- `script.js`: Tersedia
+- `style.css`: Tersedia
+- `README.md`: Tersedia
+- `db-p14-db_pwd_nim.sql`: Tidak tersedia
+- Direktori `img/` dan berkas `foto-profil.jpg`: Tersedia
+
+**Hasil pemeriksaan layanan:**
+
+- Apache: Berjalan
+- MySQL: Berjalan
+
+**Alamat aplikasi P15:**
+
+`http://localhost/PWD/2627o/ti1a/2611500003%20-%20PWD-%20TI1A%20-%202627O/pertemuan-15/`
+
+**Hasil pengujian aplikasi:**
+
+- Halaman utama: Dapat diakses
+- Tampilan profil dan navigasi: Sesuai
+- Penyajian data kontak: Data berhasil ditampilkan
+
+**Catatan hasil pemeriksaan:**
+
+Seluruh berkas aplikasi dari `pertemuan-14` (`index.php`, `fungsi.php`, `koneksi.php`, `script.js`, `style.css`, dan `img/foto-profil.jpg`) telah disalin ke `pertemuan-15/` dengan hash identik, sedangkan berkas SQL dan `README.md` lama tidak ikut disalin sesuai langkah B.2. Layanan Apache dan MySQL aktif, serta seluruh aset (`index.php`, `style.css`, `script.js`, dan `img/foto-profil.jpg`) diakses melalui `localhost` dengan status HTTP 200 dan menampilkan profil, navigasi, formulir, serta 9 record data kontak tanpa galat PHP.
+
+**Status pemeriksaan:** Berhasil
+
+**Catatan kendala:** Tidak ada
