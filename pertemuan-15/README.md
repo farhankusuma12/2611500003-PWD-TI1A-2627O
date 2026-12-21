@@ -182,3 +182,36 @@ Basis data `db_pwd_2611500003` dan tabel `tbl_kontak_2611500003` tersedia dengan
 - Lingkungan pengerjaan: Laragon dan localhost.
 - Pengumpulan: Repositori GitHub dan LMS.
 - Status: Persiapan teknis dan materi telah diperiksa.
+
+### I. Penugasan Pertemuan 15 dan Ringkasan Hasil Akhir
+
+**Ringkasan penerapan P15:**
+
+1. Formulir penghapusan berbasis `POST` (`aksi="hapus"` dan `id`) ditambahkan pada setiap record di halaman READ (`index.php`).
+2. Konfirmasi JavaScript `confirm('Apakah Anda yakin ingin menghapus data ini?')` dijalankan sebelum pengiriman formulir DELETE.
+3. Validasi *primary key* (`id`) dilakukan pada sisi peladen menggunakan `FILTER_VALIDATE_INT` dengan batas minimum `1` ke dalam `$idHapus`.
+4. Eksekusi `DELETE FROM tbl_kontak_2611500003 WHERE id = ?` dijalankan menggunakan MySQLi *Prepared Statement* (`mysqli_prepare`, `mysqli_stmt_bind_param`, `mysqli_stmt_execute`, `mysqli_stmt_affected_rows`, `mysqli_stmt_close`).
+5. Pola PRG (`header("Location: index.php#contact"); exit;`) dan *flash message* berbasis session diterapkan untuk pesan keberhasilan maupun kesalahan.
+6. Pengaturan CSS ditambahkan pada `style.css` untuk menyejajarkan tombol `.btn-edit` dan `.btn-delete` di dalam `.aksi-data`.
+
+**Hasil pengujian fitur lama dan operasi DELETE pada `localhost`:**
+
+- **Validasi aksi dan *primary key* DELETE:** Pengujian `POST` dengan `aksi=hapus` dan `id=0`, `id=-5`, serta `id=abc` melakukan redirect 302 ke `index.php#contact` dan menampilkan `"ID data tidak valid. Penghapusan tidak dapat dilakukan."`; `id=9999` menampilkan `"Data tidak ditemukan atau tidak ada data yang dihapus."`; `aksi=salah` menampilkan `"Aksi formulir tidak valid. Tidak ada perubahan data yang dilakukan."` dan memblokir formulir sementara.
+- **Pengujian peramban (`Cancel`, `OK`, PRG, dan persistensi):** Pada `pertemuan-15/`, tombol `Edit` dan `Delete` tampil sejajar dengan tinggi 36px. Memilih *Cancel* pada dialog `confirm()` untuk record uji `id=11` mempertahankan record tersebut; memilih *OK* menghapus record `id=11`, mengalihkan ke `index.php#contact`, menampilkan `"Data berhasil dihapus."`, serta tetap terhapus tanpa mengulang *flash message* setelah halaman dimuat ulang.
+- **Integrasi fitur lama dan baru (`CREATE`, `READ`, `UPDATE`, `DELETE`):** Pengujian lengkap pada `pertemuan-15/` berhasil membuat data uji baru `id=12` (`"Data berhasil disimpan ke database."`), menampilkannya pada mode edit (`?id=12`, `"Data berhasil ditemukan."`), memperbarui data (`"Perubahan data berhasil disimpan."`), dan menghapus kembali `id=12` (`"Data berhasil dihapus."`) sehingga menyisakan 9 record (`id` `1`–`9`) di MySQL.
+
+**Ekspor dan verifikasi basis data:**
+
+- Ekspor dijalankan setelah seluruh pengujian selesai ke `pertemuan-15/db_pwd_2611500003.sql` menggunakan `mysqldump -uroot --single-transaction --skip-dump-date --complete-insert --skip-extended-insert --default-character-set=utf8mb4 db_pwd_2611500003`.
+- Verifikasi impor ke basis data sementara `db_uji_ekspor_p15` menghasilkan `CHECKSUM TABLE` identik (`3351819092`), jumlah baris sama (`9` baris untuk `id` `1`–`9`), dan indeks `PRIMARY KEY` pada `id` sesuai, lalu basis data sementara dihapus kembali (`DROP DATABASE db_uji_ekspor_p15`).
+
+**Pemeriksaan akhir dan batasan:**
+
+- Seluruh berkas PHP (`index.php`, `koneksi.php`, `fungsi.php`) lulus `php -l` tanpa galat, halaman utama dan aset mengembalikan HTTP 200 tanpa pesan error/warning PHP, tidak ada kode uji sementara aktif, dan berkas pada direktori `pertemuan-14/` tetap utuh.
+- Pengembangan P15 dibatasi pada satu tabel (`tbl_kontak_2611500003`) dan mempertahankan operasi `CREATE`, `READ`, dan `UPDATE` dari baseline P14.
+
+**Cara menjalankan:**
+
+1. Jalankan layanan Apache dan MySQL pada Laragon.
+2. Impor berkas `pertemuan-15/db_pwd_2611500003.sql` ke basis data `db_pwd_2611500003` jika basis data atau tabel belum tersedia.
+3. Buka `http://localhost/PWD/2627o/ti1a/2611500003%20-%20PWD-%20TI1A%20-%202627O/pertemuan-15/` melalui peramban.
