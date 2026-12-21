@@ -90,3 +90,29 @@ Seluruh berkas aplikasi baseline P14 (`index.php`, `fungsi.php`, `koneksi.php`, 
 **Status pemeriksaan:** Berhasil
 
 **Catatan kendala:** Berkas SQL pada direktori acuan `pertemuan-14/` bernama `hasil-P14.sql` (bukan `db-p14-db_pwd_2611500003.sql`) dan tidak disalin ke `pertemuan-15/` sesuai petunjuk modul.
+
+## B.3 Pemeriksaan Basis Data dan Tabel Kontak
+
+- Nama basis data: `db_pwd_2611500003`
+- Nama tabel: `tbl_kontak_2611500003`
+- Atribut primary key: `id`
+- Tipe data `id`: `INT`
+- `AUTO_INCREMENT`: Ya
+- Jumlah record saat pemeriksaan: 10
+- Record yang tersedia untuk pengujian: 1, 2, 3, 4, 5, 6, 7, 8, 9, 11
+
+**Hasil pemeriksaan:**
+
+- Basis data tersedia: Ya
+- Tabel kontak tersedia: Ya
+- Struktur atribut sesuai: Ya
+- Primary key dan `AUTO_INCREMENT` sesuai: Ya
+- Record kontak tersedia: Ya
+
+**Catatan hasil pemeriksaan:**
+
+Basis data `db_pwd_2611500003` dan tabel `tbl_kontak_2611500003` tersedia dengan seluruh atribut (`id`, `nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, `pesan`) sesuai struktur praktikum sebelumnya. Kolom `id` bertipe `INT` dengan `PRIMARY KEY` dan `AUTO_INCREMENT` (`AUTO_INCREMENT=12`), serta terdapat 10 record yang tersedia (`1, 2, 3, 4, 5, 6, 7, 8, 9, 11`).
+
+**Status pemeriksaan:** Berhasil
+
+**Catatan kendala:** Tidak ada.
