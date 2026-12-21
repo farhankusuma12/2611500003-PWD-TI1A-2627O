@@ -1,5 +1,3 @@
-
-
 # PWD – Pertemuan 15 (DELETE melalui POST dan Integrasi CRUD)
 
 ## Identitas Pengembangan
@@ -35,3 +33,20 @@ Operasi CREATE, READ, dan UPDATE dari P14 tetap dipertahankan. Pengelolaan data 
 - Fokus pengembangan: Penghapusan data melalui POST dan integrasi CRUD pada satu tabel.
 - Status: Ruang lingkup pengembangan telah dipahami.
 - Perubahan kode: Belum dilakukan pada tahap ini.
+
+## B.1 Pemeriksaan Artefak P14
+
+- Direktori sumber: `pertemuan-14/`
+- Status aplikasi: Dapat dijalankan
+- Fitur READ: Data berhasil ditampilkan
+- Fitur CREATE: Berhasil
+- Fitur UPDATE: Berhasil
+- Fitur DELETE: Belum tersedia pada baseline P14.
+
+**Catatan hasil pemeriksaan:**
+
+Seluruh berkas aplikasi P14 (`index.php`, `fungsi.php`, `koneksi.php`, `script.js`, `style.css`, `hasil-P14.sql`, `README.md`, dan `img/foto-profil.jpg`) tersedia dan layanan Apache serta MySQL aktif. Akses ke `pertemuan-14/` menghasilkan HTTP 200 dengan 9 record awal ditampilkan di daftar kontak. Pengujian `CREATE` dengan data uji `Uji P15` menghasilkan redirect HTTP 302 ke `index.php#contact` dan pesan `"Data berhasil disimpan ke database."` (mendapat `id=11`). Pengujian `GET ?id=11` menampilkan data record pada formulir edit (`Data berhasil ditemukan.`), dan pengujian `UPDATE` mengubah data menjadi `Uji P15 Diubah` dengan redirect HTTP 302 serta pesan `"Perubahan data berhasil disimpan."` yang tampil di READ dan MySQL.
+
+**Status pemeriksaan:** Berhasil
+
+**Catatan kendala:** Tidak ada.
